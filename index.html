@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وَصّلني | WASSALNI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8ed;color:#172b4d;font-family:Arial,sans-serif}
+header{background:#172b4d;color:white;padding:24px;text-align:center}
+.logo{font-size:32px;font-weight:bold;color:#f47721}
+main{max-width:480px;margin:25px auto;padding:18px}
+h2{color:#172b4d}
+.card{background:white;padding:20px;border-radius:16px;margin:15px 0;box-shadow:0 3px 12px #0001}
+button{background:#f47721;color:white;border:0;padding:14px;border-radius:10px;font-size:17px;width:100%;margin-top:12px}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">وَصّلني</div>
+<div>WASSALNI</div>
+<p>اطلب.. وإحنا نوصّلك!</p>
+</header>
+<main>
+<div class="card">
+<h2>أهلاً بيك في وَصّلني</h2>
+<p>توصيل أغراضك من شخص لشخص في الإسكندرية.</p>
+<button onclick="show('customer')">اطلب توصيل</button>
+<button onclick="show('driver')">وضع السائق</button>
+</div>
+<section id="customer" class="card hidden">
+<h2>طلب توصيل جديد</h2>
+<label>عنوان الاستلام</label>
+<input placeholder="المنطقة والشارع">
+<input placeholder="رقم العمارة">
+<input placeholder="الدور والشقة">
+<label>عنوان التسليم</label>
+<input placeholder="المنطقة والشارع">
+<input placeholder="رقم العمارة">
+<input placeholder="الدور والشقة">
+<label>رقم هاتف المستلم</label>
+<input type="tel" placeholder="رقم الهاتف">
+<label>وصف الغرض</label>
+<input placeholder="اكتب وصف الغرض">
+<label>حجم الغرض</label>
+<select>
+<option>صغير</option>
+<option>متوسط</option>
+<option>كبير</option>
+</select>
+<p>سعر التوصيل سيظهر قبل تأكيد الطلب.</p>
+<button onclick="alert('هذه نسخة تجريبية وليست مرتبطة بالسيرفر بعد')">متابعة الطلب</button>
+</section>
+<section id="driver" class="card hidden">
+<h2>منطقة السائقين</h2>
+<p>الدخول مخصص للسائقين المعتمدين من إدارة وَصّلني.</p>
+<input placeholder="اسم المستخدم">
+<input type="password" placeholder="كلمة المرور">
+<button onclick="alert('تسجيل السائق سيُفعّل بعد ربط النظام')">دخول</button>
+</section>
+</main>
+<script>
+function show(id){
+document.getElementById('customer').classList.add('hidden');
+document.getElementById('driver').classList.add('hidden');
+document.getElementById(id).classList.remove('hidden');
+}
+</script>
+</body>
+</html>
